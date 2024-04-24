@@ -1,4 +1,3 @@
-# Logging in to an SFTP server/site
 The first step for sending files to an SFTP server is to log in to the server. You need three things to log in to an SFTP server:
 - username
 - server URL (e.g. sftp.example.com)
