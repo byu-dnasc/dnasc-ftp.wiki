@@ -6,12 +6,15 @@ The first step for sending files to an SFTP server is to log in to the server. Y
 ## Private keys
 A private key is essentially just a cryptic string of characters, kind of like a password. Private keys should be stored in a file, but you may also receive a private key as plain text via services like 1password.com. In this case, you can copy and paste the private key text into a file.
 
-## Getting a private key
-To send files over SFTP, you need a username and a private key from the administrator of the server you are sending the files to. Since DNASC files show up on the supercomputer, you will need to log in to the supercomputer to send those files. Once you have received a private key file, you will need to upload it to the supercomputer.
+## Using a private key file belonging to another user
+Multiple users on the supercomputer should be able to share the same private key. However, this only works if each user has their own copy of the file. This is because of the permissions requirement mentioned below. If you want someone else to use a private key file you uploaded, you can copy it into the DNASC group files. Once in the shared space, another member of the DNASC supercomputing group can make their own copy and follow the steps below to adjust the permissions.
 
-## Private key file formats
+## Getting a private key
+If there is not already a private key file available, you will need to get a new one. The administrator of the server you are sending the files to must provide you will a username, private key, and the server URL. Since DNASC files show up on the supercomputer, you will need to log in to the supercomputer to send those files. Once you have received a private key file, you will need to upload it to the supercomputer.
+
+### Private key file formats
 Not all private keys are formatted the same way. For using SFTP clients like the Linux `sftp` CLI, the PPK format is not supported.
-### Converting `.ppk` to `.openssh`
+#### Converting `.ppk` to `.openssh`
 You can convert a private key file from `.ppk` to `.openssh` on your windows PC using `PuTTYgen`. Here are the steps:
 
 1. Open PuTTYgen. It's a utility that comes with the windows download of PuTTY, which is available for download from the Microsoft Store.
@@ -23,9 +26,6 @@ file format)'.
 
 ## Private key permissions
 An SFTP server will usually reject you if your private key's file permissions are too lax. Therefore, after uploading a private key file to the supercomputer, you will need to change the file's permissions. To do this, run `chmod 600 private_key_file`, but replace `private_key_file` with your file.
-
-## Using a private key file belonging to another user
-Multiple users on the supercomputer should be able to share the same private key. However, this only works if each user has their own copy of the file. This is because of the permissions requirement mentioned above. If you want someone else to use a private key file you uploaded, you can copy it into the DNASC group files. Once in the shared space, another member of the DNASC supercomputing group can make their own copy and follow the steps above to adjust the permissions.
 
 ## Logging into the SFTP server
 
